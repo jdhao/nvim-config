@@ -16,7 +16,7 @@ vim.loader.enable()
 -- some global settings
 require("globals")
 
-local expected_version = "0.12.6"
+local expected_version = "0.12.7"
 utils.is_compatible_version(expected_version)
 
 -- setting options in nvim
