@@ -85,7 +85,7 @@ vim.api.nvim_create_user_command("TermHL", function(args)
   vim.b[buf_new].ansi_preview = true
 
   -- create a "virtual" terminal: it can not accept user input
-  local chan = vim.api.nvim_open_term(buf_new, {})
+  local chan = vim.api.nvim_open_term(buf_new)
   if chan == 0 then
     vim._log("can not create new channel", vim.log.levels.ERROR)
   end
