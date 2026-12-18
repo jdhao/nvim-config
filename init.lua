@@ -9,15 +9,14 @@
 -- Blog: https://jdhao.github.io/
 -- GitHub: https://github.com/jdhao
 -- StackOverflow: https://stackoverflow.com/users/6064933/jdhao
-local utils = require("utils")
 
 vim.loader.enable()
 
+local expected_version = "0.13.0"
+require("utils").check_nvim_version(expected_version)
+
 -- some global settings
 require("globals")
-
-local expected_version = "0.13.0"
-utils.is_compatible_version(expected_version)
 
 -- setting options in nvim
 require("options")

@@ -52,8 +52,7 @@ end
 
 --- check if the current nvim version is compatible with the allowed version
 --- @param expected_version string
---- @return boolean
-function M.is_compatible_version(expected_version)
+function M.check_nvim_version(expected_version)
   -- check if we have the latest stable version of nvim
   local expect_ver = version.parse(expected_version)
   local actual_ver = vim.version()
@@ -61,7 +60,7 @@ function M.is_compatible_version(expected_version)
   if expect_ver == nil then
     local msg = string.format("Unsupported version string: %s", expected_version)
     vim._log(msg, vim.log.levels.ERROR)
-    return false
+    return
   end
 
   local result = version.cmp(expect_ver, actual_ver)
@@ -74,8 +73,6 @@ function M.is_compatible_version(expected_version)
     )
     vim._log(msg, vim.log.levels.WARN)
   end
-
-  return true
 end
 
 --- check if we are inside a git repo
